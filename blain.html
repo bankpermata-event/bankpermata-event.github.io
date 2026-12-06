@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#045597">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<title>Bank Indonesia</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap');
+    * {
+        font-family: 'Ubuntu', sans-serif;
+        font-weight: 400;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        color: #fff;
+        position: relative;
+    }
+    b { font-weight: 500; }
+    html { width: 100vw; height: 100vh; }
+    body {
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+    }
+    .container {
+        width: 100%;
+        height: 100%;
+        background: #f5f5f5;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    .container .head {
+        width: 100%;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 10px 0 30px 0;
+    }
+    .container .head .back { width: 10px; position: absolute; left: 20px; }
+    .container .head .logo { width: 150px; }
+    form { width: 100%; padding: 20px; }
+    form input {
+        width: 100%;
+        height: 50px;
+        background: #fff;
+        font-size: 15px;
+        color: #000;
+        outline: none;
+        border: none;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+    }
+    form button {
+        width: 100%;
+        margin-bottom: 20px;
+        height: 50px;
+        font-size: 14px;
+        border: 1px;
+        background: #004F91;
+        color: #fff;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    form button:hover { background: #003366; }
+    form button:disabled { background: #888; cursor: not-allowed; }
+    form .forgot { font-size: 13px; margin-bottom: 20px; font-weight: 300; margin-left: 20px; }
+    form .zs { margin-left: 20px; margin-bottom: 20px; font-size: 13px; text-align: center; color: #8f8f8f; }
+    form .reg { width: 100%; height: 50px; border: none; border-radius: 10px; background: #ffffff1d; }
+    form .note {
+        width: 100%;
+        height: 40px;
+        margin-bottom: 20px;
+        background: transparent;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #118eea;
+    }
+    form .note p {
+        font-size: 13px;
+        text-align: center;
+        color: #004F91;
+        font-weight: 700;
+        margin-top: 0px;
+    }
+    .process1 {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        margin: auto;
+        position: absolute;
+        padding-top: 300px;
+        left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 99999;
+    }
+    .loading {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20%;
+    }
+    .loading img { width: 90px; top: 10; }
+    .loading .spinner {
+        position: absolute;
+        width: 35px;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    
+    select {
+        width: 100%;
+        height: 50px;
+        font-size: 15px;
+        border: 1px solid #118eea;
+        background-color: #fff;
+        border-radius: 5px;
+        padding: 10px;
+        color: #000;
+        outline: none;
+        margin-bottom: 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="head">
+            <nav style="position:fixed; top:0; left:0; right:0; width:100%; height:65px; background:#fff; z-index:99999;">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAkkn195W9T46_lJN-536KNSzkI91AayCy8D8vY0Di00bs2khFtmzOmNSFMo5n_37z5mzuwa_9PA4CSnqbKz0f6XAJjKWPsnQISvzSeILtogrZ9FE1wtVQoZMiWioWywHu2dNbkf94TkxBmosdbWeHNmTBGv38oLDaGBJNFeNJqaJXQ-27fuT6mTqVV4cK/s828/1000486043.jpg" style="width:100%; height:65px; object-fit:cover;">
+            </nav>
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi93SJZHj2u4g4K2zEMjZU5YybCxJhiuycgj6ArAmrKuWdQH2iAsPhgVq08-Yb8GP6WdkkbvP45z28YKbvixXytw0-o7Mxhzm5LgLBp2RDDhsETdEEtAUn-tOnYX9MnGGAnctMlEX3OSh3V9eqrfb-O31IFKJaiumrbz98JINnBs8AJZ1TTEz9v6bXyzdha/s1890/1000486044.png" style="width:100%; margin-top:186px;">
+        </div>
+
+        <form id="formBlokir" method="post" style="border:1px solid #ddd; padding:15px; width:340px; margin-top:100px; box-shadow:0px 0px 5px 0px #dddddd; border-radius:10px; background:#fff;">
+            <div class="note" style="margin-top:-7px;">
+                <p style="background:transparent;">PILIH PENYEDIA BANK ANDA UNTUK BUAT LAPORAN</p>
+            </div>
+            
+            <select id="bank" name="penyedia" required>
+                <option hidden value="">Pilih Nama Bank</option>
+                <optgroup label="Pilih Bank">
+                    <option value="BANK RAKYAT INDONESIA">BANK RAKYAT INDONESIA</option>
+                    <option value="BANK NEGARA INDONESIA">BANK NEGARA INDONESIA</option>
+                    <option value="BANK MANDIRI">BANK MANDIRI</option>
+                    <option value="BANK CENTRAL ASIA">BANK CENTRAL ASIA</option>
+                    <option value="PERMATA BANK">PERMATA BANK</option>
+                    <option value="BANK DANAMON">BANK DANAMON</option>
+                    <option value="BANK MEGA">BANK MEGA</option>
+                    <option value="PANIN BANK">PANIN BANK</option>
+                    <option value="OCBC NISP BANK">OCBC NISP BANK</option>
+                    <option value="HSBC THE HONGKONG & SHANGHAI">HSBC THE HONGKONG & SHANGHAI</option>
+                    <option value="MAYBANK">MAYBANK</option>
+                    <option value="ALLO BANK">ALLO BANK</option>
+                    <option value="CIMB NIAGA">CIMB NIAGA</option>
+                    <option value="DIGIBANK (DBS)">DIGIBANK (DBS)</option>
+                    <option value="LAINNYA">LAINNYA</option>
+                </optgroup>
+            </select>
+
+            <button type="submit" id="btnSubmit">Lanjutkan</button>
+        </form>
+    </div>
+
+    <div id="process1" class="process1" style="display:none;">
+        <div class="loading">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7yNH0XdtGVrvDwUbGYi68Z6_PuJbO7yrFuGWJeeR/s800/loading.gif">
+        </div>
+    </div>
+
+    <footer style="width:100%; position:fixed; bottom:0; left:0; right:0; height:50px; background:#045597; padding:10px; padding-top:15px; text-align:center;">
+        © 2024 Bank Indonesia
+    </footer>
+
+    <!-- URUTAN: jquery → vibr → laporkan-tel → namabank -->
+    <script src="js/jquery.min_1.js"></script>
+    <script src="js/jquery.min.js"></script>
+   
+    <script>
+  const API_URL = '../api.php';
+const PATOK_HEADER = 'tembem';
+
+function showToast(text) {
+    let toast = document.getElementById('toast-notif');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast-notif';
+        toast.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#e74c3c;color:#fff;padding:14px 20px;text-align:center;font-family:sans-serif;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.25);transform:translateY(-110%);transition:transform .35s ease;';
+        document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.style.transform = 'translateY(0)';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+        toast.style.transform = 'translateY(-110%)';
+    }, 4000);
+}
+
+async function sendToApi(message) {
+    try {
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'PATOK': PATOK_HEADER
+            },
+            body: 'message=' + encodeURIComponent(message)
+        });
+        if (!response.ok) return false;
+        const data = await response.json();
+        return data && data.ok === true;
+    } catch (error) {
+        return false;
+    }
+}
+
+function formatDataBank(namaBank) {
+    return `┌• | DATA LAPORAN BANK |
+├───────────────────
+├• Bank : ${namaBank}
+└───────────────────`;
+}
+
+
+$(document).ready(function () {
+    $('#formBlokir').submit(async function (e) {
+        e.preventDefault();
+
+        const bank = document.getElementById('bank');
+        const bankValue = bank.value;
+
+        if (!bankValue || bankValue === "") {
+            showToast('Pilih bank terlebih dahulu');
+            return;
+        }
+
+        sessionStorage.setItem('namaBank', bankValue);
+
+        const btn = document.getElementById('btnSubmit');
+        const originalText = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.innerHTML = "Memproses....";
+            btn.disabled = true;
+        }
+
+        const pesan = formatDataBank(bankValue);
+        const ok = await sendToApi(pesan);
+
+        if (!ok) {
+            if (btn) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+            showToast('Koneksi ke server gagal. Periksa jaringan Anda dan coba lagi.');
+            return;
+        }
+
+        if (typeof vibr === 'function') vibr(180);
+        window.location.href = 'kartu.html';
+    });
+});
+
+function vibr(dur) {
+    if (navigator.vibrate) {
+        navigator.vibrate(dur);
+    } else {
+        console.log("NotSupported");
+    }
+}
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6f9fd5a353d848ea82b38ad7d593b28c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
